@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CryptoFolio</title>
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <nav class="topbar py-3">
+    <div class="container-fluid px-3 px-lg-4 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <div class="d-flex flex-column lh-sm">
+            <strong>CryptoFolio</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-0">
+    <div class="row g-0">
+
+      <!-- SIDEBAR -->
+      <aside class="col-lg-2 sidebar p-3">
+        <div class="mb-3">
+          <div class="d-grid gap-2">
+            <a class="nav-pill active" href="#dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+            <a class="nav-pill" href="#crud"><i class="bi bi-database"></i>MesCryptos</a>
+            <a class="nav-pill" href="#crud-simple"><i class="bi bi-ui-checks"></i> Portefeuille</a>
+            <a class="nav-pill" href="#marchee"><i class="bi bi-graph-up-arrow"></i> Marché</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="col-lg-10 px-3 px-lg-4 py-4">
+
+        <!-- DASHBOARD -->
+        <section class="page" id="dashboard">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="section-title mb-1">Dashboard</h2>
+            </div>
+            <button id="refresh-dashboard" class="btn btn-outline-light btn-sm">
+              <i class="bi bi-arrow-clockwise"></i> Actualiser
+            </button>
+          </div>
+
+          <!-- KPI -->
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="glass-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div id="kpi-total-investi" class="fs-4 fw-bold">—</div>
+                  </div>
+                  <span class="chip"><i class="bi bi-cash-coin"></i> Total investi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="glass-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div id="kpi-nb-actifs" class="fs-4 fw-bold">—</div>
+                  </div>
+                  <span class="chip"><i class="bi bi-collection"></i> Nombre d'actifs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="glass-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div id="kpi-current-value" class="fs-4 fw-bold">—</div>
+                  </div>
+                  <span class="chip"><i class="bi bi-tags"></i> Valeur actuelle</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+              <div class="glass-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div id="kpi-last-update" class="fs-6 fw-bold">—</div>
+                  </div>
+                  <span class="chip"><i class="bi bi-clock-history"></i> Dernière mise à jour</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="row g-3">
+            <div class="col-12 col-xl-7">
+              <div class="glass-card p-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <div class="small-muted">Répartition du portefeuille</div>
+                  <span class="chip"><i class="bi bi-pie-chart"></i> Chart</span>
+                </div>
+
+                <div class="chart-frame">
+                  <canvas id="chart-portefeuille"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+              <div class="glass-card p-3 h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <div class="fw-semibold">Infos crypto</div>
+                  <span class="chip"><i class="bi bi-table"></i> Table</span>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-sm table-striped table-hover table-darkish align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Nom</th>
+                        <th>Symbole</th>
+                        <th>Quantité</th>
+                        <th>Prix marché</th>
+                      </tr>
+                    </thead>
+                    <tbody id="crypto-table-body">
+                      <!-- rempli par JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CRUD COMPLET -->
+        <section class="page" id="crud">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="section-title mb-1">MesCryptos</h2>
+              <div class="small-muted"></div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-xl-4">
+              <div class="glass-card p-3">
+                <div class="fw-semibold mb-2">Ajouter</div>
+
+                <form autocomplete="off">
+                  <div class="mb-2">
+                    <label class="form-label">Nom</label>
+                    <input id="nom-input" class="form-control" placeholder="Ex: Bitcoin" name="nom"/>
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label">Symbole</label>
+                     <select name="symbole" id="symbole-input">
+                      <option value="BTC">BTC</option>
+                      <option value="ETH">ETH</option>
+                      <option value="SOL">SOL</option>
+                      <option value="BNB">BNB</option>
+                      <option value="ADA">ADA</option>
+                      <option value="XRP">XRP</option>
+                      <option value="DOGE">DOGE</option>
+                     </select>
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label">Quantité possédée</label>
+                    <input id="qte-input" class="form-control" type="number" step="0.0001" placeholder="Ex: 0.15" name="qte" />
+                  </div>
+
+                  <div class="mb-2">
+                    <label class="form-label">Catégorie</label>
+                    <select id="cat-input" class="form-select" name="cat">
+                      <option value="" selected>Choisir…</option>
+                      <option>Layer 1</option>
+                      <option>DeFi</option>
+                      <option>Meme</option>
+                      <option>Gaming</option>
+                      <option>Stablecoin</option>
+                      <option>Autre</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Date d’ajout</label>
+                    <input id="date-input" class="form-control" type="date"/>
+                  </div>
+
+                  <div class="d-grid gap-2">
+                    <button id="submit" class="btn btn-light" type="submit">
+                      <i class="bi bi-plus-circle"></i> Ajouter
+                    </button>
+                    <button class="btn btn-outline-danger" type="reset">
+                      <i class="bi bi-trash3"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-8">
+              <div class="glass-card p-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <div>
+                    <div class="fw-semibold">Liste des actifs</div>
+                  </div>
+
+                  <!-- <div class="input-group" style="max-width: 320px;">
+                    <span class="input-group-text bg-transparent text-white border" style="border-color:var(--line)!important;">
+                      <i class="bi bi-search"></i>
+                    </span>
+                    <input class="form-control" placeholder="Rechercher…" />
+                  </div> -->
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-striped table-hover table-darkish align-middle">
+                    <thead>
+                      <tr>
+                        <th>Nom</th>
+                        <th>Symbole</th>
+                        <th>Quantité</th>
+                        <th>Prix marché</th>
+                        <th>Catégorie</th>
+                        <th>Date</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="actifs-tbody">
+                      <!-- rempli par JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CRUD SIMPLE -->
+        <section class="page" id="crud-simple">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="section-title mb-1">Portefeuille</h2>
+              <div class="small-muted"></div>
+            </div>
+            <span class="chip"><i class="bi bi-ui-checks"></i> Simple</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-5">
+              <div class="glass-card p-3">
+                <div class="fw-semibold mb-2">Ajouter rapide</div>
+
+                <form autocomplete="off">
+                  <div class="row g-2">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Nom</label>
+                      <input id="nom" class="form-control" placeholder="Bitcoin" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Symbole</label>
+                      <input id="symbole" class="form-control" placeholder="BTC" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Quantité</label>
+                      <input id="quantite" class="form-control" type="number" step="0.0001" placeholder="0.15" />
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-2 mt-3">
+                    <button id="ajouter" class="btn btn-light w-100" type="button">
+                      <i class="bi bi-plus-circle"></i> Ajouter
+                    </button>
+                    <button class="btn btn-outline-danger" type="reset">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+
+                  <div class="small-muted mt-3" style="font-size:.9rem;"></div>
+                </form>
+              </div>
+            </div>
+
+            <!-- <div class="col-12 col-lg-7">
+              <div class="glass-card p-3">
+                <div class="fw-semibold mb-2">Liste simple</div>
+
+                <div class="table-responsive">
+                  <table class="table table-sm table-striped table-hover table-darkish align-middle">
+                    <thead>
+                      <tr>
+                        <th>Nom</th>
+                        <th>Symbole</th>
+                        <th>Quantité</th>
+                        <th class="text-end">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="actifs-simple-tbody">
+                     
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </section>
+
+        <!-- MARCHEE (4 CADRES DE CHARTS) -->
+        <section class="page" id="marchee">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="section-title mb-1">Marché</h2>
+              <div class="small-muted"></div>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="chip"><i class="bi bi-graph-up-arrow"></i> 4 Charts</span>
+              <span class="chip"><i class="bi bi-plug"></i> API</span>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- BTC -->
+            <div class="col-12 col-md-6">
+              <div class="glass-card p-3" data-ticker="BTC">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div>
+                    <div class="fw-semibold">BTC / USD</div>
+                    <div class="small-muted">Bitcoin</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <span class="chip" data-tf="1H">1H</span>
+                    <span class="chip" data-tf="4H">4H</span>
+                    <span class="chip" data-tf="1D">1D</span>
+                  </div>
+                </div>
+                <div class="chart-frame">
+                  <canvas id="mkt-btc" class="market-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETH -->
+            <div class="col-12 col-md-6">
+              <div class="glass-card p-3" data-ticker="ETH">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div>
+                    <div class="fw-semibold">ETH / USD</div>
+                    <div class="small-muted">Ethereum</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <span class="chip" data-tf="1H">1H</span>
+                    <span class="chip" data-tf="4H">4H</span>
+                    <span class="chip" data-tf="1D">1D</span>
+                  </div>
+                </div>
+                <div class="chart-frame">
+                  <canvas id="mkt-eth" class="market-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOL -->
+            <div class="col-12 col-md-6">
+              <div class="glass-card p-3" data-ticker="SOL">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div>
+                    <div class="fw-semibold">SOL / USD</div>
+                    <div class="small-muted">Solana</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <span class="chip" data-tf="1H">1H</span>
+                    <span class="chip" data-tf="4H">4H</span>
+                    <span class="chip" data-tf="1D">1D</span>
+                  </div>
+                </div>
+                <div class="chart-frame">
+                  <canvas id="mkt-sol" class="market-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- BNB -->
+            <div class="col-12 col-md-6">
+              <div class="glass-card p-3" data-ticker="BNB">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div>
+                    <div class="fw-semibold">BNB / USD</div>
+                    <div class="small-muted">BNB</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <span class="chip" data-tf="1H">1H</span>
+                    <span class="chip" data-tf="4H">4H</span>
+                    <span class="chip" data-tf="1D">1D</span>
+                  </div>
+                </div>
+                <div class="chart-frame">
+                  <canvas id="mkt-bnb" class="market-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 🔹 MODAL Bootstrap pour modifier un actif (pris de ton index 1) -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Modifier l'actif</h1>
+          <button type="button" id="button-close" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form class="modal-form" id="form-modif">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="m-nom">Nom</label>
+                <input id="m-nom" class="form-control mform" type="text" placeholder="Ex: Bitcoin" required/>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="m-symbole">Symbole</label>
+                <input id="m-symbole" class="form-control mform" type="text" placeholder="Ex: BTC" required pattern="[A-Za-z0-9]{2,10}"/>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="m-quantite">Quantité</label>
+                <input id="m-quantite" class="form-control mform" type="number" step="0.01" min="0.01" placeholder="Ex: 0.25" required/>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="m-cat">Catégorie</label>
+                <select id="m-cat" class="form-select" required>
+                  <option value="" selected>Choisir...</option>
+                  <option value="Layer 1">Layer 1</option>
+                  <option value="DeFi">DeFi</option>
+                  <option value="Meme">Meme</option>
+                  <option value="Gaming">Gaming</option>
+                  <option value="Stablecoin">Stablecoin</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="m-date">Date</label>
+                <input id="m-date" class="form-control mform" type="date" required/>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+              <button type="submit" class="btn btn-primary" id="save">Enregistrer les modifications</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
